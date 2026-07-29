@@ -1,14 +1,12 @@
-import { useAllCountsContext } from "../../pages/count/AllCounts"
-import SingleCount from "./SingleCount"
+import { useAllCountsContext } from '../../pages/count/AllCounts'
+import SingleCount from './SingleCount'
 
 const CountsContainer = () => {
-  const { data, rc, page} = useAllCountsContext()
+  const { data, rc } = useAllCountsContext()
   if (data.totalCount === 0) {
     return (
       <div>
-        <h1 className='text-2xl uppercase font-bold'> 
-          RC {rc.name}
-        </h1>
+        <h1 className='text-2xl uppercase font-bold'>RC {rc.name}</h1>
         <h2 className='capitalize my-5 text-slate-800 text-2xl'>
           No records found
         </h2>
@@ -18,10 +16,7 @@ const CountsContainer = () => {
 
   return (
     <div>
-      <h1 className='text-2xl uppercase font-bold'>
-        RC {rc.name}
-      </h1>
-     
+      <h1 className='text-2xl uppercase font-bold'>RC {rc.name}</h1>
 
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
         {data &&

@@ -1,4 +1,4 @@
-import { FaLayerGroup, FaTimes } from 'react-icons/fa'
+import { FaLayerGroup, FaTimes, FaUsers } from 'react-icons/fa'
 import { FaPeopleGroup } from 'react-icons/fa6'
 import { useDashboardContext } from '../pages/DashboardLayout'
 import PageLink from './PageLinks'
@@ -78,21 +78,13 @@ const SmallSidebar = () => {
           {user.role === 'rcHead' && (
             <PageLink url='/dashboard/ten' text='TENs' icon={<GrGroup />} />
           )}
-          <PageLink
-            url={`/dashboard/profile/${user._id}`}
-            text='Profile'
-            icon={<CgProfile />}
-          />
+
           <PageLink
             url={`/dashboard/prayer-group`}
             text='Prayer Groups'
             icon={<RiGroup2Fill />}
           />
-          <PageLink
-            url={`/dashboard/settings/${user._id}`}
-            text='Settings'
-            icon={<MdSettings />}
-          />
+
           {user.role === 'admin' && (
             <PageLink
               url={`/dashboard/rcs`}
@@ -100,6 +92,23 @@ const SmallSidebar = () => {
               icon={<LiaCrownSolid />}
             />
           )}
+          {user.role === 'admin' && (
+            <PageLink
+              url={`/dashboard/users`}
+              text='Users'
+              icon={<FaUsers />}
+            />
+          )}
+          <PageLink
+            url={`/dashboard/profile/${user._id}`}
+            text='Profile'
+            icon={<CgProfile />}
+          />
+          <PageLink
+            url={`/dashboard/settings/${user._id}`}
+            text='Settings'
+            icon={<MdSettings />}
+          />
         </div>
       </div>
     </div>

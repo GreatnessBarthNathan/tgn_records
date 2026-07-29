@@ -6,7 +6,7 @@ import { MdGroups, MdSettings } from 'react-icons/md'
 import { CgProfile } from 'react-icons/cg'
 import { PiStrategy } from 'react-icons/pi'
 import { FaPeopleGroup } from 'react-icons/fa6'
-import { FaLayerGroup } from 'react-icons/fa'
+import { FaLayerGroup, FaUsers } from 'react-icons/fa'
 import { GrGroup } from 'react-icons/gr'
 import { RiGroup2Fill } from 'react-icons/ri'
 import { LiaCrownSolid } from 'react-icons/lia'
@@ -82,21 +82,13 @@ const BigSidebar = () => {
           {user.role === 'rcHead' && (
             <PageLink url='/dashboard/ten' text='TENs' icon={<GrGroup />} />
           )}
-          <PageLink
-            url={`/dashboard/profile/${user._id}`}
-            text='Profile'
-            icon={<CgProfile />}
-          />
+
           <PageLink
             url={`/dashboard/prayer-group`}
             text='Prayer Groups'
             icon={<RiGroup2Fill />}
           />
-          <PageLink
-            url={`/dashboard/settings/${user._id}`}
-            text='Settings'
-            icon={<MdSettings />}
-          />
+
           {user.role === 'admin' && (
             <PageLink
               url={`/dashboard/rcs`}
@@ -104,6 +96,23 @@ const BigSidebar = () => {
               icon={<LiaCrownSolid />}
             />
           )}
+          {user.role === 'admin' && (
+            <PageLink
+              url={`/dashboard/users`}
+              text='Users'
+              icon={<FaUsers />}
+            />
+          )}
+          <PageLink
+            url={`/dashboard/profile/${user._id}`}
+            text='Profile'
+            icon={<CgProfile />}
+          />
+          <PageLink
+            url={`/dashboard/settings/${user._id}`}
+            text='Settings'
+            icon={<MdSettings />}
+          />
         </div>
       </div>
     </div>

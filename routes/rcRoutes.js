@@ -1,5 +1,5 @@
-import { Router } from 'express';
-const router = Router();
+import { Router } from 'express'
+const router = Router()
 
 import {
   getAllRCs,
@@ -7,21 +7,24 @@ import {
   getSingleRC,
   updateRC,
   deleteRC,
-} from '../controller/rcController.js';
+  getHandler,
+} from '../controller/rcController.js'
 
 import {
   validateRCInput,
   validateRCIdParam,
-} from '../middleware/validationMiddleware.js';
+} from '../middleware/validationMiddleware.js'
 
-router.post('/', validateRCInput, createRC);
+router.post('/', validateRCInput, createRC)
 
-router.get('/', getAllRCs);
+router.get('/', getAllRCs)
 
-router.get('/:id', validateRCIdParam, getSingleRC);
+router.get('/handler/:id', getHandler)
 
-router.patch('/:id', validateRCInput, validateRCIdParam, updateRC);
+router.get('/:id', validateRCIdParam, getSingleRC)
 
-router.delete('/:id', validateRCIdParam, deleteRC);
+router.patch('/:id', validateRCInput, validateRCIdParam, updateRC)
 
-export default router;
+router.delete('/:id', validateRCIdParam, deleteRC)
+
+export default router

@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from 'mongoose'
 
 const UserSchema = new mongoose.Schema({
   firstName: String,
@@ -15,7 +15,8 @@ const UserSchema = new mongoose.Schema({
   rc: {
     type: mongoose.Types.ObjectId,
     ref: 'RC',
+    default: null,
   },
-});
+})
 
-export default mongoose.model('User', UserSchema);
+export default mongoose.model('User', UserSchema)

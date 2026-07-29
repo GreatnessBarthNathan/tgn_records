@@ -1,7 +1,7 @@
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 
 // pages
-import Landing from './pages/Landing';
+import Landing from './pages/Landing'
 import {
   Register,
   Login,
@@ -31,28 +31,31 @@ import {
   CreateGroupRecord,
   UpdateGroupRecord,
   RCs,
-} from './pages';
+  CreateRC,
+  EditRC,
+  Users,
+} from './pages'
 
 // actions
-import { action as registerAction } from './pages/Register';
-import { action as loginAction } from './pages/Login';
-import { action as addCountAction } from './pages/count/AddCount';
-import { action as editCountAction } from './pages/count/EditCount';
-import { action as forgotPasswordAction } from './pages/ForgotPassword';
-import { action as profileAction } from './pages/Profile';
-import { action as createCSAction } from './pages/concept-strategy/CreateConcept_Strategy';
-import { action as createTENaction } from './pages/ten/CreateTEN';
-import { action as editTENaction } from './pages/ten/EditTEN';
+import { action as registerAction } from './pages/Register'
+import { action as loginAction } from './pages/Login'
+import { action as addCountAction } from './pages/count/AddCount'
+import { action as editCountAction } from './pages/count/EditCount'
+import { action as forgotPasswordAction } from './pages/ForgotPassword'
+import { action as profileAction } from './pages/Profile'
+import { action as createCSAction } from './pages/concept-strategy/CreateConcept_Strategy'
+import { action as createTENaction } from './pages/ten/CreateTEN'
+import { action as editTENaction } from './pages/ten/EditTEN'
 
 // loaders
-import { loader as dashboardLoader } from './pages/DashboardLayout';
-import { loader as rcsCountsLoader } from './pages/count/RcsCounts';
-import { loader as editCountLoader } from './pages/count/EditCount';
-import { loader as deleteCountLoader } from './pages/count/DeleteCount';
-import { loader as concept_strategyLoader } from './pages/concept-strategy/Concept_Strategy';
-import { loader as createCSLoader } from './pages/concept-strategy/CreateConcept_Strategy';
-import { loader as singleCSLoader } from './pages/concept-strategy/SingleConcept_Strategy';
-import { loader as updateGroupRecordLoader } from './pages/prayer-group/UpdateGroupRecord';
+import { loader as dashboardLoader } from './pages/DashboardLayout'
+import { loader as rcsCountsLoader } from './pages/count/RcsCounts'
+import { loader as editCountLoader } from './pages/count/EditCount'
+import { loader as deleteCountLoader } from './pages/count/DeleteCount'
+import { loader as concept_strategyLoader } from './pages/concept-strategy/Concept_Strategy'
+import { loader as createCSLoader } from './pages/concept-strategy/CreateConcept_Strategy'
+import { loader as singleCSLoader } from './pages/concept-strategy/SingleConcept_Strategy'
+import { loader as updateGroupRecordLoader } from './pages/prayer-group/UpdateGroupRecord'
 
 const router = createBrowserRouter([
   {
@@ -191,11 +194,23 @@ const router = createBrowserRouter([
         path: 'rcs',
         element: <RCs />,
       },
+      {
+        path: 'createRC',
+        element: <CreateRC />,
+      },
+      {
+        path: 'editRC/:id',
+        element: <EditRC />,
+      },
+      {
+        path: 'users',
+        element: <Users />,
+      },
     ],
   },
-]);
+])
 
 function App() {
-  return <RouterProvider router={router} />;
+  return <RouterProvider router={router} />
 }
-export default App;
+export default App
