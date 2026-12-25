@@ -35,7 +35,7 @@ export const MEETING_TYPE = {
   TGP: 'TGP',
   PROGRAM: 'PROGRAM',
   DOP: '3DOP',
-  EXPECTED: 'EXPECTED',
+  CHRISTMAS: 'CHRISTMAS',
 }
 
 export const meetingType = {
@@ -47,7 +47,7 @@ export const meetingType = {
   TGP: 'TGP',
   PROGRAM: 'PROGRAM',
   DOP: '3DOP',
-  EXPECTED: 'EXPECTED',
+  CHRISTMAS: 'CHRISTMAS',
 }
 
 export const months = [
