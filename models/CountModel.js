@@ -12,6 +12,7 @@ const CountSchema = new mongoose.Schema({
       '3DOP',
       'PROGRAM',
       'EXPECTED',
+      'CHRISTMAS',
     ],
   },
   totalCount: Number,
